@@ -34,25 +34,26 @@ public class GameManager : MonoBehaviour
         _catController.OnCatCatched += CatController_OnCatCatched;
     }
 
-    private void CatController_OnCatCatched()
+private void CatController_OnCatCatched()
     {
         if (_isCatCatched)
-        {
-            _playerHealthUI.AnimateDamageForAll();
-            StartCoroutine(OnGameOver());
-            CameraShake.Instance.ShakeCamera(1.5f, 2f);
-            _isCatCatched = true;   
-        }
+            return;
+
+        _isCatCatched = true;
+        _playerHealthUI.AnimateDamageForAll();
+        StartCoroutine(OnGameOver(true));
+        CameraShake.Instance.ShakeCamera(1.5f, 2f);
     }
 
     private void HealthManager_OnPlayerDeath()
     {
-        StartCoroutine(OnGameOver());
+        StartCoroutine(OnGameOver(false));
     }
 
     private void OnEnable()
     {
         ChangeGameState(GameState.CutScene);
+        BackgroundMusic.Instance.PlayBackgroundMusic(true);
     }
 
     public void ChangeGameState(GameState gameState)
@@ -75,10 +76,16 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private IEnumerator OnGameOver()
+    private IEnumerator OnGameOver(bool isCatCatched)
     {
         yield return new WaitForSeconds(_delay);
         ChangeGameState(GameState.GameOver);
+
+        if (isCatCatched)
+        {
+            AudioManager.Instance.Play(SoundType.CatSound);
+        }
+        
         _winLoseUI.OnGameLose();
     }
 

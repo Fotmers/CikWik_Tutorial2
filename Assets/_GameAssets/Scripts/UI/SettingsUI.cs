@@ -38,6 +38,7 @@ public class SettingsUI : MonoBehaviour
     private void OnSettingsButtonClicked()
     {
         GameManager.Instance.ChangeGameState(GameState.Pause);
+        AudioManager.Instance.Play(SoundType.ButtonClickSound);
 
         _blackBackgroundObject.SetActive(true);
         _settingsPopupObject.SetActive(true);
@@ -48,6 +49,8 @@ public class SettingsUI : MonoBehaviour
 
     private void OnResumeButtonClicked()
     {
+        AudioManager.Instance.Play(SoundType.ButtonClickSound);
+
         _blackBackgroundImage.DOFade(0f, _animationDuration).SetEase(Ease.Linear);
         _settingsPopupObject.transform.DOScale(0f, _animationDuration).SetEase(Ease.OutExpo).OnComplete(() =>
         {

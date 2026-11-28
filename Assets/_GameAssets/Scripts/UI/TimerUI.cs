@@ -16,6 +16,7 @@ public class TimerUI : MonoBehaviour
     private float _elapsedTime;
     private bool _isTimerRunning;
     private Tween _rotationTween;
+    
     private string _finalTime;
 
     private void Start()
@@ -50,21 +51,21 @@ public class TimerUI : MonoBehaviour
             .SetEase(_rotationEase);
     }
 
-    private void StartTimer()
+private void StartTimer()
     {
         _isTimerRunning = true;
         _elapsedTime = 0f;
         InvokeRepeating(nameof(UpdateTimerUI), 0f, 1f);
     }
 
-    private void PauseTimer()
+private void PauseTimer()
     {
         _isTimerRunning = false;
         CancelInvoke(nameof(UpdateTimerUI));
         _rotationTween.Pause();
     }
 
-    private void ResumeTimer()
+private void ResumeTimer()
     {
         if (!_isTimerRunning)
         {
@@ -87,7 +88,7 @@ public class TimerUI : MonoBehaviour
         return string.Format("{0:00}:{1:00}", minutes, seconds);
     }
 
-    private void UpdateTimerUI()
+private void UpdateTimerUI()
     {
         if (!_isTimerRunning)
             return;
@@ -99,7 +100,9 @@ public class TimerUI : MonoBehaviour
         _timerText.text = string.Format("{0:00}:{1:00}", minutes, seconds);
     }
 
-    public string GetFinalTime()
+
+
+public string GetFinalTime()
     {
         return _finalTime;
     }
